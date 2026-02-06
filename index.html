@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kereta Sapu Service Booking</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+header {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.price-list p {
+    margin: 8px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, select, textarea {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: black;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥷🏻 KERETA SAPU SERVICE 🥷🏻</h1>
+    <p>Available 24 Hours (If Free)</p>
+    <p>Price Includes 4 Person</p>
+</header>
+
+<div class="container">
+
+<h2>Service Price List</h2>
+
+<div class="price-list">
+    <p>🌟 UITM / Housing ➡️ Pekan – RM10 per trip</p>
+    <p>🌟 UITM ➡️ Area Dobi & Aliyah – RM4 per trip</p>
+    <p>🌟 UITM ➡️ Pasar Malam / Unires – RM5 per trip</p>
+    <p>🌟 UITM ➡️ KTM – RM7 per trip</p>
+    <p>🌟 UITM ➡️ Housing Area – RM4 per trip</p>
+</div>
+
+<hr>
+
+<h2>Book Your Ride</h2>
+
+<form onsubmit="sendWhatsApp(); return false;">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<select id="route" required>
+<option value="">Select Route</option>
+<option>UITM / Housing ➡️ Pekan (RM10)</option>
+<option>UITM ➡️ Area Dobi & Aliyah (RM4)</option>
+<option>UITM ➡️ Pasar Malam / Unires (RM5)</option>
+<option>UITM ➡️ KTM (RM7)</option>
+<option>UITM ➡️ Housing Area (RM4)</option>
+</select>
+
+<input type="date" id="date" required>
+
+<input type="time" id="time" required>
+
+<textarea id="note" placeholder="Extra Notes (optional)"></textarea>
+
+<button type="submit">Book via WhatsApp</button>
+
+</form>
+
+</div>
+
+<footer>
+<p>WhatsApp: 018-4035733</p>
+</footer>
+
+<script>
+function sendWhatsApp() {
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let route = document.getElementById("route").value;
+let date = document.getElementById("date").value;
+let time = document.getElementById("time").value;
+let note = document.getElementById("note").value;
+
+let message =
+"🚗 *Kereta Sapu Booking* 🚗%0A%0A" +
+"Name: " + name + "%0A" +
+"Phone: " + phone + "%0A" +
+"Route: " + route + "%0A" +
+"Date: " + date + "%0A" +
+"Time: " + time + "%0A" +
+"Note: " + note;
+
+let url = "https://wa.me/60184035733?text=" + message;
+
+window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
